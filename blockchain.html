@@ -251,7 +251,7 @@
     <a href="index.html" class="brand">b</a>
   </header>
 
-  <h1 class="article-title">building the first decentralised sealed auction</h1>
+  <h1 class="article-title">building a decentralised sealed auction</h1>
   <p class="article-date">19th June 2026</p>
 
   <!-- paragraph 1 -->
@@ -419,7 +419,7 @@
     <p>I call <em>deposit_bid()</em> from the client with my encrypted bid amount and the escrow PDA derived. I encrypt the bid amount against Umbra's MXE address, rather than my own. <em>deposit_bid()</em> performs a <strong>Cross-Program Invocation</strong> to the Umbra smart contract, which essentially means the program itself calls another program. Umbra gave me early access to their Rust integration client to do this.</p>
     <p>Umbra is able to transmit my bid to its own MXE circuits because I encrypted it against their address. They move the tokens from my ETA to the escrow ETA. The callback returns the ciphertext of how much was moved with the Arcrypt MXE address.</p>
     <p>Umbra CPIs back to the Arcrypt program where it can then transmit the bid amount to its own MXE. This then goes straight to our <em>place_bid</em> circuit as usual. We then do a similar process in reverse to refund the losers back. We can use the MXE to decrypt each person's amount, which gets persisted on a PDA so we know how much to take from their vault ETA.</p>
-    <p>This process enables us to run the first truly sealed auction on Solana. Submit a bid, commit tokens, and win.</p>
+    <p>This process enables us to run a sealed auction on Solana. Submit a bid, commit tokens, and win.</p>
   </div>
 
   <!-- paragraph 29 — architecture diagram -->
@@ -436,11 +436,6 @@
   <!-- paragraph 31 — auction mechanics -->
   <div class="section">
     <p>Auction mechanics is itself an intriguing area to research. In a Vickrey auction, the winner pays the value of the second highest bid — that way, you are directly incentivised to bid your true value. I leave it as an exercise to you to think about why. Similarly, in a sealed auction you are also incentivised to bid your true value. The difference is that any public auction is still susceptible to bot manipulation and distortion due to hype. In a public auction, what normally happens is that there is very little activity until the end, when a bunch of bots rapidly outbid any real bids in the last five minutes. This deters human participation and prevents a gradual increasing price over time, which is what leads to the most genuine sale price. In a sealed auction, bots are just as well informed as humans are because there is no real-time feed of public bids to read.</p>
-  </div>
-
-  <!-- paragraph 32 — closing -->
-  <div class="section">
-    <p>And that's it! Head on over to <a href="https://arcrypt.bid" target="_blank" rel="noopener" style="text-decoration: underline; opacity: 0.8;">arcrypt.bid</a> to bid for your favourite NFTs or launch a token with sealed auction liquidity bootstrapping.</p>
   </div>
 
   <!-- appendix -->
