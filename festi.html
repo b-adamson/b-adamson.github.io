@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>B. Adamson</title>
+  <title>Festi: a Vulkan graphics engine in C++ | Billy Adamson</title>
+  <meta name="description" content="How I built Festi, a Vulkan 3D rendering engine in C++ with shadows, normal mapping, procedural instancing and Python scene scripting." />
+  <meta property="og:title" content="Festi: a Vulkan graphics engine in C++ | Billy Adamson" />
+  <meta property="og:description" content="How I built Festi, a Vulkan 3D rendering engine in C++ with shadows, normal mapping, procedural instancing and Python scene scripting." />
+  <meta property="og:type" content="website" />
   <link rel="icon" href="assets/robot-icon.png" type="image/png">
   <link rel="shortcut icon" href="assets/robot-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/robot-icon.png">
@@ -309,7 +313,7 @@
   <div class="section">
     <p><a href="https://github.com/b-adamson/festi" target="_blank" rel="noopener" style="text-decoration: underline;">Festi</a> is a Vulkan based 3D rendering engine written in C++. It is designed primarily for making rapidly changing stop-motion style graphics.</p>
     <p>The engine uses an embedded python interpreter to read a user-created python script, along with the <code>festi</code> python module, to create models and specify keyframes in a scene. It then uses this information to render the scene in a window. The user can fly around the scene, or keyframe a camera to fly around on a specified path. The user can stop, slow down, or reverse the scene, as well as being able to click through frame by frame.</p>
-    <p>This article outlines the process of creating the engine from scratch, and where I want to improve it further. The last section covers a SystemVerilog accelerator I built for one piece of this engine's math and got running on real hardware: <a href="#rtl" style="text-decoration: underline;">skip straight to it here</a>.</p>
+    <p>This article outlines the process of creating the engine from scratch, and where I want to improve it further. The last section covers a SystemVerilog accelerator for one piece of this engine's math, running on real hardware. It was largely AI-written, then reviewed by me. <a href="#rtl" style="text-decoration: underline;">Skip straight to it here</a>.</p>
   </div>
 
   <div class="section">
